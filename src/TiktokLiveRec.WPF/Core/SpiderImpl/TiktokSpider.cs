@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using RestSharp;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
@@ -161,6 +161,9 @@ public sealed class TiktokSpiderResult : ISpiderResult
     public string? RoomUrl { get; set; }
 
     public bool? IsLiveStreaming { get; set; }
+
+    [Obsolete(nameof(NotImplementedException))]
+    public bool IsNotVerified { get; set; }
 
     public string? Nickname { get; set; }
 

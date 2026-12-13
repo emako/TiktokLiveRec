@@ -1,4 +1,4 @@
-﻿using TiktokLiveRec.Core;
+using TiktokLiveRec.Core;
 
 namespace TiktokLiveRec.Models;
 
@@ -33,4 +33,5 @@ public enum StreamStatus
     Disabled,
     NotStreaming,
     Streaming,
+    NotVerified,
 }

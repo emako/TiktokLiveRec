@@ -46,6 +46,8 @@ public interface ISpiderResult
 
     public bool? IsLiveStreaming { get; set; }
 
+    public bool IsNotVerified { get; set; }
+
     public string? Nickname { get; set; }
 
     public string? AvatarThumbUrl { get; set; }

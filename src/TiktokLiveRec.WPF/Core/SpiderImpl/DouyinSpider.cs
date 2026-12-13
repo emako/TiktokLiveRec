@@ -103,6 +103,12 @@ public sealed partial class DouyinSpider : ISpider
             return result;
         }
 
+        if (htmlStr.Contains("\"code\":\"10000\""))
+        {
+            result.IsNotVerified = true;
+            return result;
+        }
+
         if (htmlStr.Contains("\\\"status_str\\\":\\\"2\\\""))
         {
             result.IsLiveStreaming = true;
@@ -159,6 +165,11 @@ public sealed class DouyinSpiderResult : ISpiderResult
     /// \"status_str\":\"4\" -> false
     /// </summary>
     public bool? IsLiveStreaming { get; set; } = null;
+
+    /// <summary>
+    /// \"code\":\"10000\" -> true
+    /// </summary>
+    public bool IsNotVerified { get; set; } = false;
 
     /// <summary>
     /// Remove "\"nickname\":\"$undefined\","

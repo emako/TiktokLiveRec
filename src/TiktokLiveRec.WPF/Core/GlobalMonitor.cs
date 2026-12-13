@@ -135,12 +135,14 @@ internal static class GlobalMonitor
                             }
                             else
                             {
-                                roomStatus.StreamStatus = spiderResult.IsLiveStreaming switch
-                                {
-                                    true => StreamStatus.Streaming,
-                                    false => StreamStatus.NotStreaming,
-                                    null or _ => roomStatus.StreamStatus,
-                                };
+                                roomStatus.StreamStatus = spiderResult.IsNotVerified
+                                    ? StreamStatus.NotVerified
+                                    : spiderResult.IsLiveStreaming switch
+                                    {
+                                        true => StreamStatus.Streaming,
+                                        false => StreamStatus.NotStreaming,
+                                        null or _ => roomStatus.StreamStatus,
+                                    };
                             }
 
                             // If current status is `StreamStatus.Streaming`, don't update it in 30s.
